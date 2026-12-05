@@ -1,0 +1,37 @@
+# Byte-compiled
+__pycache__/
+*.py[codz]
+*$py.class
+
+# Virtual environments
+.env
+.envrc
+.venv
+venv/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Tests / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.ruff_cache/
+
+# Database
+*.db
+*.sqlite3
+app.db
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Distribution
+*.egg-info/
+dist/
+build/
