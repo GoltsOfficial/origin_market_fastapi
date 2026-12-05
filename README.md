@@ -1,6 +1,6 @@
 # Origin Market
 
-Монорепозиторий учебного магазина:
+Чистый монорепозиторий учебного магазина:
 
 | Часть | Стек | Папка |
 |-------|------|--------|
@@ -30,7 +30,7 @@ docker compose up --build
 cd backend
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt -r requirements-dev.txt
-cp ../.env.example ../.env
+cp ../.env.example ../.env   # или создай .env в корне
 alembic upgrade head
 python scripts/create_admin.py
 uvicorn app.main:app --reload --port 8000
@@ -54,19 +54,25 @@ cd backend
 pytest --cov=app --cov-fail-under=80
 ```
 
-## Структура
+## Структура (без костылей)
 
 ```
 backend/
-  app/
+  app/           # FastAPI приложение
   alembic/
   scripts/
   tests/
   Dockerfile
+  requirements.txt
+  pyproject.toml
 frontend/
-  src/app/
+  src/app/       # Next.js App Router
   src/components/
   src/lib/
   Dockerfile
 docker-compose.yml
+README.md
+.env.example
 ```
+
+Старый корневой `app/`, `static/`, `tests/` и т.д. больше не используются — всё живёт в `backend/` и `frontend/`.
