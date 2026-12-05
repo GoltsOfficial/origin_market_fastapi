@@ -21,6 +21,8 @@
 11. Alembic (одна начальная миграция)
 12. Frontend (static)
 13. CI
+14. Tests: fixtures / unit / auth+catalog / cart+payments+reviews+admin
+15. Docker publish workflow
 
 ## Возможности
 
@@ -51,13 +53,40 @@ cp .env.example .env && docker compose up --build
 
 ```bash
 cp .env.example .env
-# DATABASE_URL=sqlite:///./app.db уже в примере
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt -r requirements-dev.txt
 alembic upgrade head
 python scripts/create_admin.py
 uvicorn app.main:app --reload --port 8000
 ```
+
+## Тесты
+
+```bash
+pytest
+pytest --cov=app --cov-report=term-missing --cov-fail-under=80
+```
+
+Структура:
+
+```
+tests/
+  conftest.py       # фикстуры client / db / users
+  mixins.py         # AuthMixin, CatalogMixin, OrderMixin, ReviewMixin
+  test_auth.py
+  test_catalog.py
+  test_cart.py
+  test_admin_api.py
+  test_reviews.py
+  test_payments.py
+  test_models.py
+  test_security.py
+  test_deps.py
+  test_config.py
+  test_health.py
+```
+
+Из покрытия исключены `app/admin.py` (SQLAdmin UI) и `app/yookassa_client.py` (живой SDK).
 
 ## Структура
 
@@ -69,6 +98,7 @@ app/
   routers/  (auth, catalog, cart, payments, reviews, admin)
 static/
 alembic/
+tests/
 scripts/
 .github/workflows/
 ```

@@ -15,7 +15,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install ruff
-      - run: ruff check app tests || true
+      - run: ruff check app tests
 
   test:
     runs-on: ubuntu-latest
@@ -26,9 +26,10 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt -r requirements-dev.txt
       - run: |
-          echo 'DATABASE_URL=sqlite:///./test.db' >> .env
-          echo 'SECRET_KEY=test-secret-key-for-ci-only' >> .env
-      - run: pytest --cov=app --cov-report=term-missing --cov-fail-under=50 || pytest -q
+          echo 'DATABASE_URL=sqlite://' >> .env
+          echo 'SECRET_KEY=test-secret-key-for-ci-only-32b' >> .env
+          echo 'YOOKASSA_SECRET_KEY=' >> .env
+      - run: pytest --cov=app --cov-report=term-missing --cov-fail-under=80
 
   docker:
     runs-on: ubuntu-latest
