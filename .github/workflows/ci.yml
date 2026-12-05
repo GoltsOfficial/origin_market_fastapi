@@ -7,18 +7,11 @@ on:
     branches: [main]
 
 jobs:
-  lint:
+  backend:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: pip install ruff
-      - run: ruff check app tests
-
-  test:
-    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,14 +19,23 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt -r requirements-dev.txt
       - run: |
-          echo 'DATABASE_URL=sqlite://' >> .env
-          echo 'SECRET_KEY=test-secret-key-for-ci-only-32b' >> .env
-          echo 'YOOKASSA_SECRET_KEY=' >> .env
+          echo 'DATABASE_URL=sqlite://' >> ../.env
+          echo 'SECRET_KEY=test-secret-key-for-ci-only-32b' >> ../.env
+          echo 'YOOKASSA_SECRET_KEY=' >> ../.env
+      - run: ruff check app tests
       - run: pytest --cov=app --cov-report=term-missing --cov-fail-under=80
 
-  docker:
+  frontend:
     runs-on: ubuntu-latest
-    needs: [test]
+    defaults:
+      run:
+        working-directory: frontend
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -t origin-market .
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:8000

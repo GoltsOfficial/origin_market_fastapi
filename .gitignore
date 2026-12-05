@@ -1,37 +1,23 @@
-# Byte-compiled
+# Python
 __pycache__/
-*.py[codz]
-*$py.class
-
-# Virtual environments
-.env
-.envrc
-.venv
+*.py[cod]
+.venv/
 venv/
-ENV/
-
-# IDE
-.idea/
-.vscode/
-*.iml
-
-# Tests / coverage
+*.egg-info/
 .pytest_cache/
 .coverage
-.coverage.*
 htmlcov/
 .ruff_cache/
 
-# Database
+# Node
+node_modules/
+.next/
+out/
+
+# Env / DB / IDE
+.env
+.env.local
 *.db
-*.sqlite3
-app.db
-
-# OS
+.idea/
+.vscode/
 .DS_Store
-Thumbs.db
-
-# Distribution
-*.egg-info/
-dist/
-build/
