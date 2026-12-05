@@ -3,96 +3,210 @@
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Market — интернет-магазин</title>
+    <title>DNS Market — интернет-магазин</title>
     <link rel="stylesheet" href="/static/style.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+
 <header class="header">
-    <div class="header-inner">
-        <a href="/static/index.html" class="logo">Market</a>
-        <nav class="nav">
-            <a href="#catalog" data-page="catalog">Каталог</a>
-            <a href="#cart" data-page="cart">Корзина <span id="cart-badge" class="badge hidden">0</span></a>
-            <a href="#orders" data-page="orders" class="auth-only hidden">Заказы</a>
-            <a href="#admin" data-page="admin" class="admin-only hidden">Админ</a>
-        </nav>
-        <div class="auth-area">
-            <span id="user-name" class="auth-only hidden"></span>
-            <button id="btn-login" class="btn btn-sm guest-only">Войти</button>
-            <button id="btn-logout" class="btn btn-sm btn-outline auth-only hidden">Выйти</button>
+    <div class="header-top">
+        <div class="container header-top-inner">
+            <span class="header-city">📍 Москва</span>
+            <nav class="header-links">
+                <a href="#" data-page="orders">Мои заказы</a>
+                <a href="/admin" target="_blank">Админ-панель</a>
+            </nav>
         </div>
+    </div>
+    <div class="header-main">
+        <div class="container header-main-inner">
+            <a href="#" data-page="home" class="logo">
+                <span class="logo-mark">DNS</span>
+                <span class="logo-text">Market</span>
+            </a>
+            <div class="search-box">
+                <input type="search" id="search-input" placeholder="Поиск по товарам…" autocomplete="off"/>
+                <button id="btn-search" type="button">Найти</button>
+            </div>
+            <div class="header-actions">
+                <a href="#" id="nav-user" class="action-btn" data-page="login">
+                    <span class="action-icon">👤</span>
+                    <span class="action-label" id="user-label">Войти</span>
+                </a>
+                <a href="#" id="nav-cart" class="action-btn" data-page="cart">
+                    <span class="action-icon">🛒</span>
+                    <span class="action-label">Корзина</span>
+                    <span class="badge" id="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="header-cats">
+        <div class="container" id="nav-categories"></div>
     </div>
 </header>
 
-<main id="app">
-    <section id="page-catalog" class="page">
-        <div class="toolbar">
-            <input type="search" id="search" placeholder="Поиск товаров…"/>
-            <select id="category-filter"><option value="">Все категории</option></select>
-        </div>
-        <div id="products" class="products-grid"></div>
-    </section>
+<main class="main">
+    <div class="container">
 
-    <section id="page-cart" class="page hidden">
-        <h2>Корзина</h2>
-        <div id="cart-items"></div>
-        <div class="cart-footer">
-            <label>Адрес доставки <input type="text" id="shipping" placeholder="Город, улица, дом"/></label>
-            <div class="cart-total">Итого: <strong id="cart-total">0</strong> ₽</div>
-            <button id="btn-pay" class="btn btn-primary">Оплатить</button>
-        </div>
-    </section>
+        <section id="page-home" class="page active">
+            <div class="page-head">
+                <h1 id="catalog-title">Каталог</h1>
+                <p class="page-sub" id="catalog-sub">Выберите категорию или ищите товар</p>
+            </div>
+            <div id="categories-grid" class="cat-grid"></div>
+            <div id="products-grid" class="product-grid" style="display:none"></div>
+        </section>
 
-    <section id="page-orders" class="page hidden">
-        <h2>Мои заказы</h2>
-        <div id="orders-list"></div>
-    </section>
+        <section id="page-product" class="page">
+            <button class="btn btn-outline btn-sm" data-page="home" style="margin-bottom:16px">← Назад</button>
+            <div id="product-detail" class="product-detail"></div>
+            <div class="reviews-block">
+                <h2>Отзывы</h2>
+                <div id="reviews-list"></div>
+                <form id="form-review" class="review-form" style="display:none">
+                    <h3>Ваш отзыв</h3>
+                    <label>Оценка
+                        <select name="rating" required>
+                            <option value="5">5 ★</option>
+                            <option value="4">4 ★</option>
+                            <option value="3">3 ★</option>
+                            <option value="2">2 ★</option>
+                            <option value="1">1 ★</option>
+                        </select>
+                    </label>
+                    <label>Текст<textarea name="text" rows="3" placeholder="Как вам товар?"></textarea></label>
+                    <button class="btn btn-primary">Отправить</button>
+                </form>
+                <p id="review-hint" class="page-sub"></p>
+            </div>
+        </section>
 
-    <section id="page-admin" class="page hidden">
-        <h2>Админ-панель API</h2>
-        <p>Полная админка: <a href="/admin" target="_blank">/admin</a></p>
-        <div id="admin-panel"></div>
-    </section>
+        <section id="page-cart" class="page">
+            <div class="page-head"><h1>Корзина</h1></div>
+            <div id="cart-items" class="cart-list"></div>
+            <div class="cart-footer" id="cart-footer" style="display:none">
+                <label class="address-field">
+                    Адрес доставки
+                    <input type="text" id="shipping-address" placeholder="Город, улица, дом, квартира"/>
+                </label>
+                <div class="cart-total-block">
+                    <span>Итого:</span>
+                    <strong id="cart-total">0 ₽</strong>
+                </div>
+                <button id="btn-pay" class="btn btn-primary btn-lg">Оформить заказ</button>
+            </div>
+            <div id="cart-empty" class="empty-state">
+                <div class="empty-icon">🛒</div>
+                <p>Корзина пуста</p>
+                <a href="#" data-page="home" class="btn btn-outline">В каталог</a>
+            </div>
+        </section>
 
-    <section id="page-product" class="page hidden">
-        <div id="product-detail"></div>
-    </section>
+        <section id="page-orders" class="page">
+            <div class="page-head"><h1>Мои заказы</h1></div>
+            <div id="orders-list" class="orders-list"></div>
+            <div id="orders-empty" class="empty-state" style="display:none">
+                <div class="empty-icon">📦</div>
+                <p>Заказов пока нет</p>
+            </div>
+        </section>
+
+        <section id="page-register" class="page">
+            <div class="auth-card">
+                <h2>Регистрация</h2>
+                <form id="form-register" class="auth-form">
+                    <label>Email<input type="email" name="email" required/></label>
+                    <label>Username<input type="text" name="username" required minlength="3"/></label>
+                    <label>Пароль<input type="password" name="password" required minlength="6"/></label>
+                    <button class="btn btn-primary btn-block">Создать аккаунт</button>
+                </form>
+                <p class="switch">Уже есть аккаунт? <a href="#" data-page="login">Войти</a></p>
+            </div>
+        </section>
+
+        <section id="page-login" class="page">
+            <div class="auth-card">
+                <h2>Вход</h2>
+                <form id="form-login" class="auth-form">
+                    <label>Username<input type="text" name="username" required/></label>
+                    <label>Пароль<input type="password" name="password" required/></label>
+                    <button class="btn btn-primary btn-block">Войти</button>
+                </form>
+                <p class="switch">
+                    <a href="#" data-page="forgot">Забыли пароль?</a>
+                    · Нет аккаунта? <a href="#" data-page="register">Регистрация</a>
+                </p>
+            </div>
+        </section>
+
+        <section id="page-forgot" class="page">
+            <div class="auth-card">
+                <h2>Восстановление пароля</h2>
+                <form id="form-forgot" class="auth-form">
+                    <label>Email<input type="email" name="email" required/></label>
+                    <button class="btn btn-primary btn-block">Отправить ссылку</button>
+                </form>
+                <p class="switch"><a href="#" data-page="login">← Назад к входу</a></p>
+            </div>
+        </section>
+
+        <section id="page-reset" class="page">
+            <div class="auth-card">
+                <h2>Новый пароль</h2>
+                <form id="form-reset" class="auth-form">
+                    <input type="hidden" name="token" id="reset-token"/>
+                    <label>Новый пароль<input type="password" name="new_password" required minlength="6"/></label>
+                    <label>Подтверждение<input type="password" name="password_confirm" required minlength="6"/></label>
+                    <button class="btn btn-primary btn-block">Сохранить</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="page-admin" class="page">
+            <div class="page-head">
+                <h1>Быстрое управление</h1>
+                <p class="page-sub">Полная админка: <a href="/admin" target="_blank">/admin</a></p>
+            </div>
+            <div class="admin-panel">
+                <h3>Категории</h3>
+                <form id="form-add-cat" class="inline-form">
+                    <input type="text" name="name" placeholder="Название" required/>
+                    <button class="btn btn-primary">Добавить</button>
+                </form>
+                <table id="tbl-cats" class="tbl">
+                    <thead><tr><th>Название</th><th>Slug</th><th></th></tr></thead>
+                    <tbody></tbody>
+                </table>
+                <h3>Товары</h3>
+                <form id="form-add-product" class="inline-form">
+                    <select name="category_id" id="admin-cat-select" required></select>
+                    <input type="text" name="name" placeholder="Название" required/>
+                    <input type="number" name="price" placeholder="Цена, коп." required min="1"/>
+                    <input type="number" name="discount_percent" placeholder="Скидка %" min="0" max="100" value="0"/>
+                    <input type="number" name="quantity" placeholder="Кол-во" required min="0"/>
+                    <button class="btn btn-primary">Добавить</button>
+                </form>
+                <table id="tbl-products" class="tbl">
+                    <thead><tr><th>ID</th><th>Название</th><th>Цена</th><th>Скидка</th><th>Кол-во</th><th></th></tr></thead>
+                    <tbody></tbody>
+                </table>
+                <button id="btn-logout" class="btn btn-danger">Выйти</button>
+            </div>
+        </section>
+
+    </div>
 </main>
 
-<!-- Auth modal -->
-<div id="modal-auth" class="modal hidden">
-    <div class="modal-content">
-        <button class="modal-close" data-close>&times;</button>
-        <div class="tabs">
-            <button class="tab active" data-tab="login">Вход</button>
-            <button class="tab" data-tab="register">Регистрация</button>
-            <button class="tab" data-tab="forgot">Сброс пароля</button>
-        </div>
-        <form id="form-login" class="tab-pane">
-            <input name="username" placeholder="Логин" required/>
-            <input name="password" type="password" placeholder="Пароль" required/>
-            <button type="submit" class="btn btn-primary">Войти</button>
-        </form>
-        <form id="form-register" class="tab-pane hidden">
-            <input name="email" type="email" placeholder="Email" required/>
-            <input name="username" placeholder="Логин" required/>
-            <input name="password" type="password" placeholder="Пароль" required/>
-            <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
-        </form>
-        <form id="form-forgot" class="tab-pane hidden">
-            <input name="email" type="email" placeholder="Email" required/>
-            <button type="submit" class="btn btn-primary">Отправить ссылку</button>
-        </form>
-        <form id="form-reset" class="tab-pane hidden">
-            <input name="token" type="hidden" id="reset-token"/>
-            <input name="new_password" type="password" placeholder="Новый пароль" required minlength="6"/>
-            <input name="password_confirm" type="password" placeholder="Повтор пароля" required minlength="6"/>
-            <button type="submit" class="btn btn-primary">Сменить пароль</button>
-        </form>
-        <p id="auth-msg" class="msg"></p>
+<footer class="footer">
+    <div class="container">
+        <p>© 2026 DNS Market — учебный интернет-магазин на FastAPI</p>
     </div>
-</div>
+</footer>
 
+<div id="toasts"></div>
 <script src="/static/app.js"></script>
 </body>
 </html>
