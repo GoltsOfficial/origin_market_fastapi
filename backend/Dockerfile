@@ -15,8 +15,10 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
-RUN chmod +x scripts/entrypoint.sh
+# Windows checkouts may have CRLF; strip them so the shebang works
+RUN sed -i 's/\r$//' scripts/entrypoint.sh \
+    && chmod +x scripts/entrypoint.sh
 
 EXPOSE 8000
 
-CMD ["./scripts/entrypoint.sh"]
+CMD ["sh", "scripts/entrypoint.sh"]
