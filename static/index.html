@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Market — интернет-магазин</title>
+    <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+<header class="header">
+    <div class="header-inner">
+        <a href="/static/index.html" class="logo">Market</a>
+        <nav class="nav">
+            <a href="#catalog" data-page="catalog">Каталог</a>
+            <a href="#cart" data-page="cart">Корзина <span id="cart-badge" class="badge hidden">0</span></a>
+            <a href="#orders" data-page="orders" class="auth-only hidden">Заказы</a>
+            <a href="#admin" data-page="admin" class="admin-only hidden">Админ</a>
+        </nav>
+        <div class="auth-area">
+            <span id="user-name" class="auth-only hidden"></span>
+            <button id="btn-login" class="btn btn-sm guest-only">Войти</button>
+            <button id="btn-logout" class="btn btn-sm btn-outline auth-only hidden">Выйти</button>
+        </div>
+    </div>
+</header>
+
+<main id="app">
+    <section id="page-catalog" class="page">
+        <div class="toolbar">
+            <input type="search" id="search" placeholder="Поиск товаров…"/>
+            <select id="category-filter"><option value="">Все категории</option></select>
+        </div>
+        <div id="products" class="products-grid"></div>
+    </section>
+
+    <section id="page-cart" class="page hidden">
+        <h2>Корзина</h2>
+        <div id="cart-items"></div>
+        <div class="cart-footer">
+            <label>Адрес доставки <input type="text" id="shipping" placeholder="Город, улица, дом"/></label>
+            <div class="cart-total">Итого: <strong id="cart-total">0</strong> ₽</div>
+            <button id="btn-pay" class="btn btn-primary">Оплатить</button>
+        </div>
+    </section>
+
+    <section id="page-orders" class="page hidden">
+        <h2>Мои заказы</h2>
+        <div id="orders-list"></div>
+    </section>
+
+    <section id="page-admin" class="page hidden">
+        <h2>Админ-панель API</h2>
+        <p>Полная админка: <a href="/admin" target="_blank">/admin</a></p>
+        <div id="admin-panel"></div>
+    </section>
+
+    <section id="page-product" class="page hidden">
+        <div id="product-detail"></div>
+    </section>
+</main>
+
+<!-- Auth modal -->
+<div id="modal-auth" class="modal hidden">
+    <div class="modal-content">
+        <button class="modal-close" data-close>&times;</button>
+        <div class="tabs">
+            <button class="tab active" data-tab="login">Вход</button>
+            <button class="tab" data-tab="register">Регистрация</button>
+            <button class="tab" data-tab="forgot">Сброс пароля</button>
+        </div>
+        <form id="form-login" class="tab-pane">
+            <input name="username" placeholder="Логин" required/>
+            <input name="password" type="password" placeholder="Пароль" required/>
+            <button type="submit" class="btn btn-primary">Войти</button>
+        </form>
+        <form id="form-register" class="tab-pane hidden">
+            <input name="email" type="email" placeholder="Email" required/>
+            <input name="username" placeholder="Логин" required/>
+            <input name="password" type="password" placeholder="Пароль" required/>
+            <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+        </form>
+        <form id="form-forgot" class="tab-pane hidden">
+            <input name="email" type="email" placeholder="Email" required/>
+            <button type="submit" class="btn btn-primary">Отправить ссылку</button>
+        </form>
+        <form id="form-reset" class="tab-pane hidden">
+            <input name="token" type="hidden" id="reset-token"/>
+            <input name="new_password" type="password" placeholder="Новый пароль" required minlength="6"/>
+            <input name="password_confirm" type="password" placeholder="Повтор пароля" required minlength="6"/>
+            <button type="submit" class="btn btn-primary">Сменить пароль</button>
+        </form>
+        <p id="auth-msg" class="msg"></p>
+    </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
